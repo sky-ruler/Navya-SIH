@@ -1,141 +1,154 @@
 "use client";
 import Link from "next/link";
-import { Leaf } from "lucide-react";
-
-const C = {
-  bg: "#F5EFE4",
-  card: "#FFFFFF",
-  border: "#E2DAD0",
-  green: "#1B3A2D",
-  greenMid: "#2D5A40",
-  text1: "#1B3A2D",
-  text2: "#4A5E50",
-  text3: "#8A9A8E",
-};
+import { Leaf, Activity, Camera, BrainCircuit, BarChart3, BellRing, ArrowRight } from "lucide-react";
 
 const STEPS = [
-  { num: 1, icon: "🌾", title: "Produce Intake",      desc: "Raw goods enter the facility for initial baseline assessment.",                                                                   bg: "#FFFFFF", dark: false },
-  { num: 2, icon: "📷", title: "Sensor Fusion",       desc: "Cameras and environmental sensors capture detailed physical and atmospheric data.",                                               bg: "#F5EFE4", dark: false },
-  { num: 3, icon: "✦",  title: "AI Analysis",         desc: "Machine learning models process vast data points to detect subtle anomalies.",                                                    bg: "#1B3A2D", dark: true  },
-  { num: 4, icon: "📊", title: "Quality Assessment",  desc: "Comprehensive scoring based on size, color, blemish detection, and firmness estimates.",                                          bg: "#FFFFFF", dark: false },
-  { num: 5, icon: "⚡", title: "Actionable Insight",  desc: "Predictive spoilage alerts and routing recommendations to minimize waste and maximize value.",                                    bg: "#FFFFFF", dark: false },
+  { num: 1, icon: <Activity size={24} />, title: "Produce Intake", desc: "Raw goods enter the facility for initial baseline assessment.", bg: "bg-white", dark: false },
+  { num: 2, icon: <Camera size={24} />, title: "Sensor Fusion", desc: "Cameras and environmental sensors capture detailed physical and atmospheric data.", bg: "bg-white", dark: false },
+  { num: 3, icon: <BrainCircuit size={24} />, title: "AI Analysis", desc: "Machine learning models process vast data points to detect subtle anomalies.", bg: "bg-[#1B3A2D]", dark: true },
+  { num: 4, icon: <BarChart3 size={24} />, title: "Quality Assessment", desc: "Comprehensive scoring based on size, color, blemish detection, and firmness estimates.", bg: "bg-white", dark: false },
+  { num: 5, icon: <BellRing size={24} />, title: "Actionable Insight", desc: "Predictive spoilage alerts and routing recommendations to minimize waste and maximize value.", bg: "bg-white", dark: false },
 ];
 
 const FEATURES = [
   { icon: "📡", title: "Monitor", desc: "Continuously track environmental conditions including temperature, humidity, and ethylene gas levels in real-time to ensure optimal storage environments." },
   { icon: "🔬", title: "Analyze", desc: "Our AI seamlessly combines visual imagery with environmental sensor data, creating a holistic profile of produce health over time." },
-  { icon: "✅", title: "Decide",  desc: "Accurately evaluate current quality and predict spoilage risk windows, empowering proactive decision-making for inventory management." },
+  { icon: "✅", title: "Decide", desc: "Accurately evaluate current quality and predict spoilage risk windows, empowering proactive decision-making for inventory management." },
 ];
 
 export default function LandingPage() {
   return (
-    <div style={{ background: C.bg, minHeight: "100vh", fontFamily: "Inter, sans-serif" }}>
-
-      {/* Navbar */}
-      <header style={{
-        display: "flex", alignItems: "center", justifyContent: "space-between",
-        padding: "0 48px", height: 56,
-        borderBottom: `1px solid ${C.border}`,
-        background: C.bg,
-        position: "sticky", top: 0, zIndex: 50,
-      }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2C8 2 5 5 5 9c0 2.5 1.2 4.7 3 6.1V20a1 1 0 001 1h6a1 1 0 001-1v-4.9c1.8-1.4 3-3.6 3-6.1 0-4-3-7-7-7z" fill="#1B3A2D"/>
-          </svg>
-          <span style={{ fontSize: 16, fontWeight: 700, color: C.green }}>Navya</span>
+    <div className="min-h-screen bg-[#F5EFE4] text-[#1B3A2D] font-sans selection:bg-[#1B3A2D] selection:text-white">
+      {/* Navbar - Glassmorphism */}
+      <header className="sticky top-0 z-50 flex items-center justify-between px-6 md:px-12 h-16 bg-[#F5EFE4]/70 backdrop-blur-md border-b border-[#E2DAD0]">
+        <div className="flex items-center gap-2">
+          <Leaf className="w-5 h-5 text-[#2D5A40]" />
+          <span className="text-lg font-bold text-[#1B3A2D] tracking-tight">Navya</span>
         </div>
-        <nav style={{ display: "flex", gap: 32 }}>
+        <nav className="hidden md:flex gap-8">
           {["Solutions", "Technology", "About"].map((l) => (
-            <a key={l} href="#" style={{ fontSize: 14, color: C.text2, textDecoration: "none" }}>{l}</a>
+            <a key={l} href={`#${l.toLowerCase()}`} className="text-sm font-medium text-[#4A5E50] hover:text-[#1B3A2D] transition-colors">
+              {l}
+            </a>
           ))}
         </nav>
-        <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          <Link href="/signin" style={{ fontSize: 14, color: C.text1, textDecoration: "none", fontWeight: 500 }}>Log In</Link>
-          <Link href="/signin" style={{
-            background: C.green, color: "#FFFFFF",
-            padding: "8px 20px", borderRadius: 999,
-            fontSize: 14, fontWeight: 600, textDecoration: "none",
-          }}>Get Started</Link>
+        <div className="flex items-center gap-4">
+          <Link href="/signin" className="hidden sm:block text-sm font-semibold text-[#1B3A2D] hover:opacity-80 transition-opacity">
+            Log In
+          </Link>
+          <Link href="/signin" className="bg-[#1B3A2D] text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-[#2D5A40] transition-colors shadow-sm">
+            Get Started
+          </Link>
         </div>
       </header>
 
-      {/* Hero */}
-      <section style={{ textAlign: "center", padding: "100px 48px 120px", position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", top: -60, left: "50%", transform: "translateX(-50%)", width: 700, height: 400, background: "radial-gradient(ellipse, rgba(27,58,45,0.07) 0%, transparent 70%)", pointerEvents: "none" }} />
-        <div style={{ position: "absolute", top: 80, left: "18%", width: 220, height: 220, background: "radial-gradient(circle, rgba(217,119,6,0.09) 0%, transparent 70%)", pointerEvents: "none" }} />
-        <div style={{ position: "absolute", top: 40, right: "18%", width: 200, height: 200, background: "radial-gradient(circle, rgba(27,58,45,0.07) 0%, transparent 70%)", pointerEvents: "none" }} />
+      {/* Hero Section */}
+      <section className="relative overflow-hidden pt-24 pb-32 px-6 md:px-12 flex flex-col items-center text-center">
+        {/* Soft Background Glows */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-[radial-gradient(ellipse,rgba(45,90,64,0.06)_0%,transparent_70%)] pointer-events-none" />
+        <div className="absolute top-20 -left-10 w-72 h-72 bg-[radial-gradient(circle,rgba(217,119,6,0.06)_0%,transparent_70%)] pointer-events-none" />
+        <div className="absolute top-10 -right-10 w-72 h-72 bg-[radial-gradient(circle,rgba(45,90,64,0.06)_0%,transparent_70%)] pointer-events-none" />
 
-        <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: C.card, border: `1px solid ${C.border}`, borderRadius: 999, padding: "5px 14px", fontSize: 12, color: C.text2, marginBottom: 32 }}>
-          <Leaf size={11} color={C.green} />
-          Intelligent Post-Harvest Analysis
-        </div>
+        <div className="relative z-10 flex flex-col items-center max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm border border-[#E2DAD0] rounded-full px-4 py-1.5 text-xs font-medium text-[#4A5E50] mb-8 shadow-sm">
+            <Leaf size={14} className="text-[#2D5A40]" />
+            Intelligent Post-Harvest Analysis
+          </div>
 
-        <h1 style={{ fontSize: "clamp(36px, 5vw, 56px)", fontWeight: 700, color: C.text1, lineHeight: 1.15, letterSpacing: "-0.02em", maxWidth: 600, margin: "0 auto 20px" }}>
-          Smarter Post-Harvest<br />Quality Monitoring
-        </h1>
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-[#1B3A2D] leading-[1.1] mb-6">
+            Smarter Post-Harvest <br className="hidden sm:block" />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1B3A2D] to-[#4A5E50]">Quality Monitoring</span>
+          </h1>
 
-        <p style={{ fontSize: 16, color: C.text2, maxWidth: 440, margin: "0 auto 40px", lineHeight: 1.7 }}>
-          Monitor produce conditions, understand quality, predict spoilage risk, and make better decisions with intelligent sensing and AI.
-        </p>
+          <p className="text-base md:text-lg text-[#4A5E50] max-w-xl mx-auto mb-10 leading-relaxed">
+            Monitor produce conditions, understand quality, predict spoilage risk, and make better decisions with intelligent sensing and AI.
+          </p>
 
-        <div style={{ display: "flex", gap: 12, justifyContent: "center" }}>
-          <Link href="/signin" style={{ background: C.green, color: "#FFFFFF", padding: "12px 28px", borderRadius: 999, fontSize: 14, fontWeight: 600, textDecoration: "none" }}>
-            Get Started
-          </Link>
-          <a href="#workflow" style={{ background: "transparent", color: C.text1, padding: "12px 28px", borderRadius: 999, fontSize: 14, fontWeight: 500, textDecoration: "none", border: `1px solid ${C.border}` }}>
-            How It Works
-          </a>
-        </div>
-      </section>
-
-      {/* Workflow */}
-      <section id="workflow" style={{ padding: "80px 48px", maxWidth: 960, margin: "0 auto" }}>
-        <div style={{ textAlign: "center", marginBottom: 48 }}>
-          <h2 style={{ fontSize: 30, fontWeight: 700, color: C.text1, marginBottom: 10, letterSpacing: "-0.02em" }}>The Navya Workflow</h2>
-          <p style={{ fontSize: 15, color: C.text3 }}>A seamless journey from harvest to insight.</p>
-        </div>
-
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12, marginBottom: 12 }}>
-          {STEPS.slice(0, 3).map((s) => (
-            <div key={s.num} style={{ background: s.bg, border: s.dark ? "none" : `1px solid ${C.border}`, borderRadius: 14, padding: 28, minHeight: 160 }}>
-              <div style={{ fontSize: 22, marginBottom: 20 }}>{s.icon}</div>
-              <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: s.dark ? "rgba(255,255,255,0.5)" : C.text3, marginBottom: 4 }}>Step {s.num}</div>
-              <div style={{ fontSize: 16, fontWeight: 700, color: s.dark ? "#FFFFFF" : C.text1, marginBottom: 6 }}>{s.title}</div>
-              <div style={{ fontSize: 13, color: s.dark ? "rgba(255,255,255,0.65)" : C.text3, lineHeight: 1.6 }}>{s.desc}</div>
-            </div>
-          ))}
-        </div>
-
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-          {STEPS.slice(3).map((s) => (
-            <div key={s.num} style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 14, padding: 28 }}>
-              <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: C.text3, marginBottom: 10 }}>Step {s.num}</div>
-              <div style={{ fontSize: 16, fontWeight: 700, color: C.text1, marginBottom: 6 }}>{s.title}</div>
-              <div style={{ fontSize: 13, color: C.text3, lineHeight: 1.6 }}>{s.desc}</div>
-            </div>
-          ))}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center w-full sm:w-auto">
+            <Link href="/signin" className="flex items-center justify-center gap-2 bg-[#1B3A2D] text-white px-8 py-3.5 rounded-full font-semibold hover:bg-[#2D5A40] transition-all shadow-md hover:shadow-lg">
+              Start Free Trial <ArrowRight size={16} />
+            </Link>
+            <a href="#workflow" className="flex items-center justify-center bg-transparent text-[#1B3A2D] px-8 py-3.5 rounded-full font-semibold border border-[#E2DAD0] hover:bg-[#E2DAD0]/30 transition-colors">
+              How It Works
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* Features */}
-      <section style={{ padding: "80px 48px", maxWidth: 960, margin: "0 auto" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 48 }}>
-          {FEATURES.map((f) => (
-            <div key={f.title}>
-              <div style={{ width: 40, height: 40, borderRadius: 10, background: "#EAF0EC", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, marginBottom: 16 }}>
-                {f.icon}
+      {/* Workflow Section */}
+      <section id="workflow" className="py-24 px-6 md:px-12 border-t border-[#E2DAD0]/50 bg-white/30">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold tracking-tight text-[#1B3A2D] mb-3">The Navya Workflow</h2>
+            <p className="text-[#8A9A8E] text-lg max-w-2xl mx-auto">A seamless journey from harvest to insight.</p>
+          </div>
+
+          {/* Top 3 Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            {STEPS.slice(0, 3).map((s) => (
+              <div key={s.num} className={`${s.bg} rounded-2xl p-8 transition-transform hover:-translate-y-1 shadow-sm border ${s.dark ? 'border-transparent' : 'border-[#E2DAD0]'}`}>
+                <div className={`mb-6 p-3 inline-flex rounded-xl ${s.dark ? 'bg-white/10 text-white' : 'bg-[#F5EFE4] text-[#2D5A40]'}`}>
+                  {s.icon}
+                </div>
+                <div className={`text-xs font-bold tracking-widest uppercase mb-2 ${s.dark ? 'text-white/50' : 'text-[#8A9A8E]'}`}>
+                  Step {s.num}
+                </div>
+                <h3 className={`text-xl font-bold mb-3 ${s.dark ? 'text-white' : 'text-[#1B3A2D]'}`}>
+                  {s.title}
+                </h3>
+                <p className={`text-sm leading-relaxed ${s.dark ? 'text-white/70' : 'text-[#4A5E50]'}`}>
+                  {s.desc}
+                </p>
               </div>
-              <h3 style={{ fontSize: 17, fontWeight: 700, color: C.text1, marginBottom: 10 }}>{f.title}</h3>
-              <p style={{ fontSize: 13, color: C.text3, lineHeight: 1.7 }}>{f.desc}</p>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          {/* Bottom 2 Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {STEPS.slice(3).map((s) => (
+              <div key={s.num} className="bg-white rounded-2xl p-8 transition-transform hover:-translate-y-1 shadow-sm border border-[#E2DAD0]">
+                <div className="mb-6 p-3 inline-flex rounded-xl bg-[#F5EFE4] text-[#2D5A40]">
+                  {s.icon}
+                </div>
+                <div className="text-xs font-bold tracking-widest uppercase text-[#8A9A8E] mb-2">
+                  Step {s.num}
+                </div>
+                <h3 className="text-xl font-bold text-[#1B3A2D] mb-3">{s.title}</h3>
+                <p className="text-sm text-[#4A5E50] leading-relaxed">{s.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer style={{ borderTop: `1px solid ${C.border}`, padding: "24px 48px", textAlign: "center", fontSize: 13, color: C.text3 }}>
-        © 2026 Navya Agricultural Intelligence · SIH 2026
+      {/* Features Section */}
+      <section id="solutions" className="py-24 px-6 md:px-12 bg-white border-t border-[#E2DAD0]/50">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            {FEATURES.map((f, i) => (
+              <div key={i} className="flex flex-col">
+                <div className="w-14 h-14 rounded-2xl bg-[#F5EFE4] flex items-center justify-center text-2xl mb-6 shadow-inner">
+                  {f.icon}
+                </div>
+                <h3 className="text-xl font-bold text-[#1B3A2D] mb-4">{f.title}</h3>
+                <p className="text-[#4A5E50] text-sm leading-relaxed">{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA / Footer */}
+      <footer className="bg-[#1B3A2D] text-white py-16 px-6 md:px-12 text-center">
+        <div className="max-w-2xl mx-auto mb-12">
+          <h2 className="text-3xl font-bold mb-6">Ready to optimize your supply chain?</h2>
+          <Link href="/signin" className="inline-block bg-white text-[#1B3A2D] px-8 py-3.5 rounded-full font-bold hover:bg-[#F5EFE4] transition-colors shadow-lg">
+            Join Navya Today
+          </Link>
+        </div>
+        <div className="border-t border-white/10 pt-8 text-sm text-white/50">
+          © 2026 Navya Agricultural Intelligence · Smart India Hackathon
+        </div>
       </footer>
     </div>
   );
