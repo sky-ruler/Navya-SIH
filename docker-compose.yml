@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  ml-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.ml
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+    restart: unless-stopped
+
+  web-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=file:./navya.db
+      - AUTH_SECRET=f2bd2c41c7b3f9b8a8b139db08c763d3
+      - ML_SERVER_URL=http://ml-server:8000
+    depends_on:
+      - ml-server
+    restart: unless-stopped
