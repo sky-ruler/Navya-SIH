@@ -77,6 +77,75 @@ async function main() {
 
   console.log('Batch created:', { batch1: batch1.batchId })
 
+  console.log('Generating 72 hours of mock sensor readings and predictions...')
+  const readings = []
+  const predictions = []
+  const images = []
+  
+  let currentTemp = 20.0
+  let currentHum = 65.0
+  let currentVoc = 0.5
+  
+  for (let i = 0; i <= 72; i++) {
+    const timestamp = new Date(batch1.harvestDate.getTime() + i * 60 * 60 * 1000)
+    
+    // Slight deterioration over time
+    currentTemp += (Math.random() * 0.4 - 0.15)
+    currentHum += (Math.random() * 1.0 - 0.4)
+    currentVoc += (Math.random() * 0.1)
+    
+    readings.push({
+      batchId: batch1.id,
+      deviceId: device1.id,
+      timestamp,
+      temperature: currentTemp,
+      humidity: currentHum,
+      eco2: 400 + i * 5,
+      vocChange: currentVoc,
+    })
+    
+    if (i % 6 === 0) { // Every 6 hours
+      images.push({
+        batchId: batch1.id,
+        timestamp,
+        imagePath: '/mock-tomato.jpg',
+        ripenessStage: i > 60 ? 'DETERIORATING' : i > 30 ? 'RIPE' : 'RIPENING',
+        visualQualityScore: Math.max(40, 95 - i * 0.5),
+        defectScore: i > 48 ? 0.8 : 0.1,
+        colorScore: Math.max(0, 1.0 - i * 0.01),
+        shrivelingScore: i > 50 ? 0.6 : 0.0,
+        bruisingScore: i > 65 ? 0.5 : 0.0,
+      })
+      
+      predictions.push({
+        batchId: batch1.id,
+        timestamp,
+        riskLevel: i > 60 ? RiskLevel.HIGH : i > 30 ? RiskLevel.MEDIUM : RiskLevel.LOW,
+        deteriorationStage: i > 60 ? DeteriorationStage.STAGE_4_HIGH : i > 30 ? DeteriorationStage.STAGE_2_EARLY : DeteriorationStage.STAGE_1_FRESH,
+        shelfLifeDays: Math.max(1, 14 - i / 5),
+        conditionScore: Math.max(40, 95 - i * 0.5),
+        confidence: 0.92,
+        dominantSignals: JSON.stringify(['Temperature', 'VOC_Rising']),
+        visualContribution: 0.3,
+        sensorContribution: 0.5,
+        trendContribution: 0.2,
+        explanation: i > 60 ? 'Critical VOC levels detected indicating rapid ripening.' : 'Normal ripening process.',
+        recommendation: 'Monitor conditions closely.',
+        recommendationCode: RecommendationCode.MONITOR,
+      })
+    }
+  }
+
+  // Delete existing mock data for this batch to avoid duplicates on re-seed
+  await prisma.aIPrediction.deleteMany({ where: { batchId: batch1.id } })
+  await prisma.imageAssessment.deleteMany({ where: { batchId: batch1.id } })
+  await prisma.sensorReading.deleteMany({ where: { batchId: batch1.id } })
+
+  // Insert all mock data
+  await prisma.sensorReading.createMany({ data: readings })
+  await prisma.imageAssessment.createMany({ data: images })
+  await prisma.aIPrediction.createMany({ data: predictions })
+
   console.log('Seeding complete!')
 }
 

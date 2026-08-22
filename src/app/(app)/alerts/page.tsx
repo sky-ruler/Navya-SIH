@@ -37,7 +37,7 @@ export default function AlertsPage() {
   const alerts: Alert[] = batches
     .filter((b) => b.latestPrediction?.riskLevel !== "LOW")
     .flatMap((b, bi) => {
-      const preds = b.aiPredictions.filter((p) => p.riskLevel !== "LOW");
+      const preds = (b.aiPredictions || []).filter((p) => p.riskLevel !== "LOW");
       return preds.map((pred, pi) => ({
         id: `${b.id}-${pi}`,
         batchId: b.batchId,

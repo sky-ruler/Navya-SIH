@@ -56,15 +56,15 @@ export default function AnalyticsPage() {
     for (const batch of batchesToShow) {
       const detail = batchDetails[batch.id];
       if (!detail) continue;
-      const startMs = new Date(detail.startedAt).getTime();
+      const startMs = new Date(detail.harvestDate).getTime();
 
       for (const r of detail.sensorReadings ?? []) {
         const day = `D${Math.floor((new Date(r.timestamp).getTime() - startMs) / 86_400_000)}`;
         if (!dayMap.has(day)) dayMap.set(day, { day });
         const entry = dayMap.get(day)!;
-        if (metric === "temperature")    entry[batch.batchId] = r.temperature;
-        else if (metric === "humidity")  entry[batch.batchId] = r.humidity;
-        else if (metric === "vocChange") entry[batch.batchId] = r.vocChange ?? 0;
+        if (metric === "temperature")    entry[batch.batchId] = Number(r.temperature.toFixed(1));
+        else if (metric === "humidity")  entry[batch.batchId] = Number(r.humidity.toFixed(1));
+        else if (metric === "vocChange") entry[batch.batchId] = Number((r.vocChange ?? 0).toFixed(1));
       }
 
       for (const p of detail.aiPredictions ?? []) {

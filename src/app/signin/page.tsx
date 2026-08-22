@@ -105,20 +105,28 @@ export default function SignInPage() {
             {/* Identifier field */}
             <div>
               <label style={{ fontSize: 13, fontWeight: 500, color: C.text1, display: "block", marginBottom: 8 }}>
-                Username / Identifier
+                Aadhaar Number / Username
               </label>
               <div style={{ position: "relative" }}>
                 <ShieldCheck size={15} color={C.text3} style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)" }} />
                 <input
                   type="text"
-                  placeholder="Enter your identifier"
+                  placeholder="Enter 12-digit Aadhaar or username"
                   value={identifier}
-                  onChange={(e) => setIdentifier(e.target.value)}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    // If it's purely digits/spaces, format as Aadhaar, else leave as is
+                    if (/^[\d\s]*$/.test(val)) {
+                      setIdentifier(formatAadhaar(val));
+                    } else {
+                      setIdentifier(val);
+                    }
+                  }}
                   required
                   style={{ ...inp, fontFamily: "monospace" }}
                 />
               </div>
-              <p style={{ fontSize: 11, color: C.text3, marginTop: 4 }}>Example: rajesh_kumar</p>
+              <p style={{ fontSize: 11, color: C.text3, marginTop: 4 }}>Example: 1234 5678 9012 (Aadhaar) or rajesh_kumar (Username)</p>
             </div>
 
             {/* Password field */}

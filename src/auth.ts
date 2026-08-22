@@ -22,9 +22,31 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           return null
         }
 
-        const user = await prisma.user.findUnique({
-          where: { username: credentials.username as string }
+        const identifier = credentials.username as string;
+
+        // Try username or email first
+        let user = await prisma.user.findFirst({
+          where: { 
+            OR: [
+              { username: identifier },
+              { email: identifier },
+              { phone: identifier }
+            ]
+          }
         })
+
+        // If not found, and it looks like an Aadhaar (12 digits), check hashes
+        if (!user && /^\d{12}$/.test(identifier)) {
+          const existingUsers = await prisma.user.findMany({
+            where: { aadhaarHash: { not: null } }
+          });
+          for (const u of existingUsers) {
+            if (u.aadhaarHash && await bcrypt.compare(identifier, u.aadhaarHash)) {
+              user = u;
+              break;
+            }
+          }
+        }
 
         if (!user || !user.passwordHash) {
           return null
