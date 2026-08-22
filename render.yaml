@@ -24,7 +24,7 @@ services:
     name: navya-ml-api
     runtime: python
     plan: free
-    buildCommand: pip install -r ml/requirements.txt
+    buildCommand: pip install -r ml/requirements.txt && cd ml && python training/train_sensor_model.py && python training/train_vision_model.py --phase1_epochs 1 --phase2_epochs 0
     startCommand: cd ml && uvicorn api.model_server:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: PYTHON_VERSION
