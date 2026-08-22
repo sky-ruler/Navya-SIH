@@ -1,4 +1,4 @@
-import { PrismaClient, UserRole, BatchStatus, DeteriorationStage, RiskLevel, RecommendationCode } from '@prisma/client'
+import { PrismaClient, UserRole, BatchStatus, DeteriorationStage, RiskLevel, RecommendationCode, RipenessStage } from '@prisma/client'
 import bcrypt from 'bcryptjs'
 const prisma = new PrismaClient()
 
@@ -109,7 +109,7 @@ async function main() {
         batchId: batch1.id,
         timestamp,
         imagePath: '/mock-tomato.jpg',
-        ripenessStage: i > 60 ? 'DETERIORATING' : i > 30 ? 'RIPE' : 'RIPENING',
+        ripenessStage: i > 60 ? RipenessStage.DETERIORATING : i > 30 ? RipenessStage.RIPE : RipenessStage.RIPENING,
         visualQualityScore: Math.max(40, 95 - i * 0.5),
         defectScore: i > 48 ? 0.8 : 0.1,
         colorScore: Math.max(0, 1.0 - i * 0.01),

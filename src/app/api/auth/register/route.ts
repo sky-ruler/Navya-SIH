@@ -5,11 +5,11 @@ import { createSession, validateAadhaar, normalizeAadhaar, maskAadhaar } from "@
 
 export async function POST(request: Request) {
   const body = await request.json();
-  const { name, aadhaar, password, role, farmName, location, email } = body;
+  const { name, aadhaar, username, password, role, farmName, location, email } = body;
 
   // Validate required fields
-  if (!name || !aadhaar || !password) {
-    return NextResponse.json({ error: "Name, Aadhaar and password are required." }, { status: 400 });
+  if (!name || !aadhaar || !username || !password) {
+    return NextResponse.json({ error: "Name, Aadhaar, Username and password are required." }, { status: 400 });
   }
 
   // Validate Aadhaar format
@@ -27,9 +27,6 @@ export async function POST(request: Request) {
   const aadhaarHash = await bcrypt.hash(cleanAadhaar, 12);
   const passwordHash = await bcrypt.hash(password, 12);
 
-  // Generate email from Aadhaar last 4 if not provided
-  const resolvedEmail = email || `user_${cleanAadhaar.slice(-4)}_${Date.now()}@navya.local`;
-
   try {
     // Check if Aadhaar already registered (compare against all hashes)
     const existingUsers = await prisma.user.findMany({
@@ -46,8 +43,8 @@ export async function POST(request: Request) {
     const user = await prisma.user.create({
       data: {
         name,
-        username: resolvedEmail,
-        email: resolvedEmail,
+        username,
+        email: email || null,
         role: (role?.toUpperCase() as any) ?? "FARMER",
         aadhaarHash,
         passwordHash,

@@ -86,7 +86,7 @@ export default function SignInPage() {
           </div>
 
           <h1 style={{ fontSize: 24, fontWeight: 700, color: C.text1, textAlign: "center", marginBottom: 6 }}>Welcome to Navya</h1>
-          <p style={{ fontSize: 14, color: C.text3, textAlign: "center", marginBottom: 28 }}>Sign in with your Aadhaar, Phone, or Username</p>
+          <p style={{ fontSize: 14, color: C.text3, textAlign: "center", marginBottom: 28 }}>Sign in with your 12-Digit Aadhaar Number or chosen Username</p>
 
           {/* Auth badge */}
           <div style={{ display: "flex", alignItems: "center", gap: 8, background: "#EAF0EC", border: "1px solid #C6D9CC", borderRadius: 8, padding: "8px 12px", marginBottom: 20 }}>
@@ -123,7 +123,7 @@ export default function SignInPage() {
                     }
                   }}
                   required
-                  style={{ ...inp, fontFamily: "monospace" }}
+                  style={{ ...inp, fontFamily: "monospace", paddingLeft: 40 }}
                 />
               </div>
               <p style={{ fontSize: 11, color: C.text3, marginTop: 4 }}>Example: 1234 5678 9012 (Aadhaar) or rajesh_kumar (Username)</p>

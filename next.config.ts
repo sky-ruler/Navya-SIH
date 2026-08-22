@@ -10,6 +10,7 @@ const withPWA = withPWAInit({
 
 const nextConfig: NextConfig = {
   turbopack: {},
+  reactStrictMode: false,
 };
 
 export default withPWA(nextConfig);

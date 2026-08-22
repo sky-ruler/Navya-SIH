@@ -29,7 +29,7 @@ export function Sidebar() {
   ];
 
   const NAV_BOTTOM = [
-    { href: "/signin", icon: User, label: "Profile" },
+    { href: "/profile", icon: User, label: "Profile" },
     { href: "/settings", icon: Settings, label: "Settings" },
   ];
 
@@ -44,51 +44,43 @@ export function Sidebar() {
     alignItems: "center",
     gap: 10,
     padding: "9px 12px",
-    borderRadius: 9,
+    borderRadius: 8,
     fontSize: 14,
     fontWeight: active(href) ? 600 : 500,
-    color: active(href) ? "#16A34A" : "#4B7A5E",
-    background: active(href) ? "rgba(34,197,94,0.12)" : "transparent",
-    backdropFilter: active(href) ? "blur(8px)" : undefined,
-    WebkitBackdropFilter: active(href) ? "blur(8px)" : undefined,
-    border: active(href) ? "1px solid rgba(34,197,94,0.2)" : "1px solid transparent",
+    color: active(href) ? "#1B3A2D" : "#4A5E50",
+    background: active(href) ? "#F5EFE4" : "transparent",
     textDecoration: "none",
-    transition: "all 0.12s",
-    position: "relative",
+    transition: "background 0.15s, color 0.15s",
   });
 
   return (
     <aside style={{
       width: 220,
       flexShrink: 0,
-      height: "100vh",
+      height: "100%",
       display: "flex",
       flexDirection: "column",
-      background: "rgba(255,255,255,0.70)",
-      backdropFilter: "blur(20px)",
-      WebkitBackdropFilter: "blur(20px)",
-      borderRight: "1px solid rgba(255,255,255,0.5)",
-      boxShadow: "2px 0 20px rgba(34,197,94,0.06)",
+      background: "#FFFFFF",
+      borderRight: "1px solid #E2DAD0",
     }}>
       {/* Logo */}
       <div style={{
         padding: "20px 20px 16px",
-        borderBottom: "1px solid rgba(187,247,208,0.5)",
+        borderBottom: "1px solid #E2DAD0",
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <div style={{
             width: 34, height: 34, borderRadius: 9,
-            background: "linear-gradient(135deg, #22C55E, #16A34A)",
+            background: "#1B3A2D",
             display: "flex", alignItems: "center", justifyContent: "center",
-            boxShadow: "0 4px 12px rgba(34,197,94,0.3)",
           }}>
             <Leaf style={{ width: 17, height: 17, color: "#FFFFFF" }} />
           </div>
           <div>
-            <div style={{ fontSize: 15, fontWeight: 700, color: "#14532D", letterSpacing: "0.06em" }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: "#1B3A2D", letterSpacing: "0.02em" }}>
               NAVYA
             </div>
-            <div style={{ fontSize: 10, color: "#4B7A5E", lineHeight: 1.2 }}>
+            <div style={{ fontSize: 11, color: "#8A9A8E", lineHeight: 1 }}>
               Post-Harvest AI
             </div>
           </div>
@@ -96,18 +88,17 @@ export function Sidebar() {
       </div>
 
       {/* Primary Action Button */}
-      <div style={{ padding: "12px 14px 8px" }}>
+      <div style={{ padding: "16px 14px 8px" }}>
         <Link href={isAggregator ? "/scan" : "/batches/new"} style={{
           display: "flex", alignItems: "center", justifyContent: "center", gap: 6,
-          padding: "9px", borderRadius: 9,
-          background: "linear-gradient(135deg, #22C55E, #16A34A)",
+          padding: "10px", borderRadius: 8,
+          background: "#16A34A",
           color: "#FFFFFF",
           fontSize: 13, fontWeight: 600, textDecoration: "none",
-          boxShadow: "0 4px 14px rgba(34,197,94,0.30)",
-          transition: "opacity 0.12s",
+          transition: "background 0.15s",
         }}
-          onMouseEnter={e => (e.currentTarget.style.opacity = "0.88")}
-          onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
+          onMouseEnter={e => (e.currentTarget.style.background = "#15803d")}
+          onMouseLeave={e => (e.currentTarget.style.background = "#16A34A")}
         >
           {isAggregator ? (
             <><QrCode style={{ width: 14, height: 14 }} /> Scan Batch</>
@@ -118,22 +109,22 @@ export function Sidebar() {
       </div>
 
       {/* Main nav */}
-      <nav style={{ flex: 1, padding: "4px 10px", overflowY: "auto" }}>
+      <nav style={{ flex: 1, padding: "8px 10px", overflowY: "auto" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {NAV_MAIN.map(({ href, icon: Icon, label, badge }) => (
             <Link key={href} href={href} style={linkStyle(href)}
               onMouseEnter={e => {
                 if (!active(href)) {
                   const el = e.currentTarget as HTMLAnchorElement;
-                  el.style.background = "rgba(34,197,94,0.07)";
-                  el.style.color = "#16A34A";
+                  el.style.background = "#F9FAFB";
+                  el.style.color = "#1B3A2D";
                 }
               }}
               onMouseLeave={e => {
                 if (!active(href)) {
                   const el = e.currentTarget as HTMLAnchorElement;
                   el.style.background = "transparent";
-                  el.style.color = "#4B7A5E";
+                  el.style.color = "#4A5E50";
                 }
               }}
             >
@@ -141,7 +132,7 @@ export function Sidebar() {
               <span style={{ flex: 1 }}>{label}</span>
               {badge && (
                 <span style={{
-                  width: 18, height: 18, borderRadius: "50%",
+                  padding: "0 6px", height: 18, borderRadius: 9,
                   background: "#DC2626", color: "#FFF",
                   fontSize: 10, fontWeight: 700,
                   display: "flex", alignItems: "center", justifyContent: "center",
@@ -155,22 +146,22 @@ export function Sidebar() {
       </nav>
 
       {/* Bottom nav */}
-      <div style={{ borderTop: "1px solid rgba(187,247,208,0.5)", padding: "8px 10px 12px" }}>
+      <div style={{ borderTop: "1px solid #E2DAD0", padding: "12px 10px" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {NAV_BOTTOM.map(({ href, icon: Icon, label }) => (
             <Link key={href} href={href} style={linkStyle(href)}
               onMouseEnter={e => {
                 if (!active(href)) {
                   const el = e.currentTarget as HTMLAnchorElement;
-                  el.style.background = "rgba(34,197,94,0.07)";
-                  el.style.color = "#16A34A";
+                  el.style.background = "#F9FAFB";
+                  el.style.color = "#1B3A2D";
                 }
               }}
               onMouseLeave={e => {
                 if (!active(href)) {
                   const el = e.currentTarget as HTMLAnchorElement;
                   el.style.background = "transparent";
-                  el.style.color = "#4B7A5E";
+                  el.style.color = "#4A5E50";
                 }
               }}
             >
@@ -179,8 +170,8 @@ export function Sidebar() {
             </Link>
           ))}
         </div>
-        <div style={{ marginTop: 12, padding: "0 4px" }}>
-          <div style={{ fontSize: 10, color: "#86EFAC" }}>v1.0 · SIH 2026</div>
+        <div style={{ marginTop: 12, padding: "0 8px" }}>
+          <div style={{ fontSize: 11, color: "#8A9A8E", fontWeight: 500 }}>v1.0 · SIH 2026</div>
         </div>
       </div>
     </aside>

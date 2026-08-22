@@ -27,7 +27,7 @@ export function Navbar() {
   return (
     <header style={{
       position: "sticky", top: 0, zIndex: 50,
-      background: "#F5EFE4", borderBottom: "1px solid #E2DAD0",
+      background: "#FFFFFF", borderBottom: "1px solid #E2DAD0",
       height: 56, display: "flex", alignItems: "center", padding: "0 32px",
     }}>
       {/* Logo or Offline Status */}
@@ -83,6 +83,10 @@ export function Navbar() {
                 </div>
 
                 {/* Links */}
+                <Link href="/profile?edit=true" onClick={() => setOpen(false)} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 12px", borderRadius: 6, fontSize: 13, color: "#4A5E50", textDecoration: "none" }}
+                  onMouseEnter={e => (e.currentTarget.style.background = "#F5EFE4")}
+                  onMouseLeave={e => (e.currentTarget.style.background = "transparent")}
+                >Edit Profile</Link>
                 <Link href="/batches" onClick={() => setOpen(false)} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 12px", borderRadius: 6, fontSize: 13, color: "#4A5E50", textDecoration: "none" }}
                   onMouseEnter={e => (e.currentTarget.style.background = "#F5EFE4")}
                   onMouseLeave={e => (e.currentTarget.style.background = "transparent")}

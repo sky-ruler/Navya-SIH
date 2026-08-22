@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { QrCode, CheckCircle, Search } from "lucide-react";
 import { Html5QrcodeScanner } from "html5-qrcode";
@@ -15,26 +15,35 @@ export default function ScanPage() {
   const [scannedBatchId, setScannedBatchId] = useState("");
   const [manualBatchId, setManualBatchId] = useState("");
 
-  useEffect(() => {
-    const scanner = new Html5QrcodeScanner(
-      "qr-reader",
-      { fps: 10, qrbox: { width: 250, height: 250 } },
-      false
-    );
+  const scannerRef = useRef<Html5QrcodeScanner | null>(null);
 
-    scanner.render(
-      (decodedText) => {
-        // Stop scanning once we have a result
-        scanner.clear();
-        setScannedBatchId(decodedText);
-      },
-      (error) => {
-        // Ignore minor read errors while scanning
-      }
-    );
+  useEffect(() => {
+    if (!scannerRef.current) {
+      scannerRef.current = new Html5QrcodeScanner(
+        "qr-reader",
+        { fps: 10, qrbox: { width: 250, height: 250 } },
+        false
+      );
+
+      scannerRef.current.render(
+        (decodedText) => {
+          if (scannerRef.current) {
+            scannerRef.current.clear().catch(console.error);
+            scannerRef.current = null;
+          }
+          setScannedBatchId(decodedText);
+        },
+        (error) => {
+          // Ignore minor read errors while scanning
+        }
+      );
+    }
 
     return () => {
-      scanner.clear().catch(console.error);
+      if (scannerRef.current) {
+        scannerRef.current.clear().catch(console.error);
+        scannerRef.current = null;
+      }
     };
   }, []);
 
@@ -61,6 +70,53 @@ export default function ScanPage() {
         <p style={{ fontSize: 14, color: C.text3, marginBottom: 32 }}>Scan the QR code attached to the produce batch.</p>
 
         {/* Scanner view */}
+        <style jsx global>{`
+          #qr-reader {
+            border: none !important;
+          }
+          #qr-reader button, #qr-reader a {
+            background: #16A34A !important;
+            color: #FFFFFF !important;
+            border: none !important;
+            padding: 10px 18px !important;
+            border-radius: 8px !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            text-decoration: none !important;
+            margin: 6px !important;
+            transition: opacity 0.15s !important;
+            box-shadow: 0 4px 12px rgba(34,197,94,0.2) !important;
+          }
+          #qr-reader button:hover, #qr-reader a:hover {
+            opacity: 0.85 !important;
+          }
+          #qr-reader select {
+            padding: 10px 14px !important;
+            border-radius: 8px !important;
+            border: 1px solid #E2DAD0 !important;
+            margin: 12px 0 !important;
+            outline: none !important;
+            font-size: 14px !important;
+            background: #FAFBFA !important;
+            color: #1B3A2D !important;
+            font-family: Inter, sans-serif !important;
+            cursor: pointer !important;
+            width: 100% !important;
+            max-width: 280px !important;
+          }
+          #qr-reader__dashboard_section_csr span {
+            font-size: 14px !important;
+            color: #4A5E50 !important;
+            margin-right: 8px !important;
+          }
+          #qr-reader__dashboard_section_swaplink {
+            text-decoration: none !important;
+            color: #16A34A !important;
+            font-weight: 600 !important;
+          }
+        `}</style>
+
         <div style={{
           background: C.card, border: `1px solid ${C.border}`,
           borderRadius: 16, overflow: "hidden",
