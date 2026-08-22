@@ -97,7 +97,12 @@ export function Navbar() {
                 >Settings</Link>
 
                 <div style={{ borderTop: "1px solid #EDE7DB", marginTop: 6, paddingTop: 6 }}>
-                  <button onClick={() => signOut({ callbackUrl: "/signin" })} style={{
+                  <button 
+                    onClick={async () => {
+                      await signOut({ redirect: false });
+                      window.location.href = "/signin";
+                    }} 
+                    style={{
                     display: "flex", alignItems: "center", gap: 10, padding: "8px 12px", width: "100%",
                     background: "none", border: "none", borderRadius: 6, cursor: "pointer",
                     fontSize: 13, color: "#DC2626", fontFamily: "Inter, sans-serif", textAlign: "left",

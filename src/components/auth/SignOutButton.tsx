@@ -5,7 +5,10 @@ import { signOut } from "next-auth/react";
 export default function SignOutButton() {
   return (
     <button
-      onClick={() => signOut({ callbackUrl: "/signin" })}
+      onClick={async () => {
+        await signOut({ redirect: false });
+        window.location.href = "/signin";
+      }}
       style={{
         display: "flex", alignItems: "center", gap: 6,
         padding: "8px 14px", borderRadius: 8,
