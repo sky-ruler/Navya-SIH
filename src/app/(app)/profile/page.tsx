@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { updateProfile } from "./actions";
 import { User, LogOut, Shield } from "lucide-react";
-import SignOutButton from "./SignOutButton";
+import SignOutButton from "@/components/auth/SignOutButton";
 
 const C = {
   bg: "#F5EFE4", card: "#FFFFFF", border: "#E2DAD0",
