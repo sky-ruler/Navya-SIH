@@ -11,6 +11,8 @@ services:
         value: production
       - key: DATABASE_URL
         value: file:./navya.db
+      - key: AUTH_TRUST_HOST
+        value: "true"
       - key: AUTH_SECRET
         generateValue: true
       - key: ML_SERVER_URL
