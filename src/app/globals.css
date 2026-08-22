@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+/* ── Design Tokens ─────────────────────────────────────── */
+:root {
+  --bg:           #F5EFE4;
+  --bg-subtle:    #EDE7DB;
+  --card:         #FFFFFF;
+  --border:       #E2DAD0;
+  --border-light: #EDE7DB;
+
+  --green:        #1B3A2D;
+  --green-mid:    #2D5A40;
+  --green-light:  #EAF0EC;
+  --green-btn:    #1B3A2D;
+
+  --text-1:       #1B3A2D;
+  --text-2:       #4A5E50;
+  --text-3:       #8A9A8E;
+
+  --orange:       #D97706;
+  --orange-bg:    #FEF3C7;
+  --orange-light: #FFFBEB;
+  --red:          #DC2626;
+  --red-bg:       #FEF2F2;
+  --good:         #16A34A;
+  --good-bg:      #F0FDF4;
+
+  --shadow-sm:    0 1px 3px rgba(27,58,45,0.08);
+  --shadow-md:    0 4px 16px rgba(27,58,45,0.10);
+  --shadow-lg:    0 8px 32px rgba(27,58,45,0.12);
+}
+
+@theme inline {
+  --color-bg:      #F5EFE4;
+  --color-card:    #FFFFFF;
+  --color-border:  #E2DAD0;
+  --color-green:   #1B3A2D;
+  --color-text:    #1B3A2D;
+  --color-muted:   #8A9A8E;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: #F5EFE4;
+  color: #1B3A2D;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #F5EFE4; }
+::-webkit-scrollbar-thumb { background: #C4BAB0; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #1B3A2D; }
+
+/* ── Card ──────────────────────────────────────────────── */
+.card {
+  background: #FFFFFF;
+  border: 1px solid #E2DAD0;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(27,58,45,0.06);
+}
+
+.card-sm {
+  background: #FFFFFF;
+  border: 1px solid #E2DAD0;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+/* ── Input ─────────────────────────────────────────────── */
+.input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #E2DAD0;
+  border-radius: 8px;
+  background: #F5EFE4;
+  color: #1B3A2D;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.input:focus { border-color: #1B3A2D; background: #FFFFFF; }
+.input::placeholder { color: #A8B4A8; }
+
+/* ── Button ────────────────────────────────────────────── */
+.btn-primary {
+  background: #1B3A2D;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary:hover { background: #2D5A40; }
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-outline {
+  background: transparent;
+  color: #1B3A2D;
+  border: 1px solid #E2DAD0;
+  border-radius: 8px;
+  padding: 11px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.btn-outline:hover { border-color: #1B3A2D; background: #F5EFE4; }
+
+/* ── Native App Feel ────────────────────────────────────── */
+a, button, .native-touch {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Badge ─────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ── Label ─────────────────────────────────────────────── */
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #8A9A8E;
+}
+
+/* ── Recharts overrides ────────────────────────────────── */
+.recharts-default-tooltip {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E2DAD0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 16px rgba(27,58,45,0.10) !important;
+}
+.recharts-tooltip-label { color: #1B3A2D !important; font-weight: 600; font-size: 13px; }
+.recharts-tooltip-item  { color: #4A5E50 !important; font-size: 12px; }
+.recharts-cartesian-axis-tick-value {
+  fill: #8A9A8E !important;
+  font-size: 11px;
+  font-family: 'Inter', sans-serif;
+}
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line { stroke: #EDE7DB !important; }
+
+/* ── Animations ────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.5s ease forwards; }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spin { animation: spin 1s linear infinite; }
+
+/* Print */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; color: black; }
+}

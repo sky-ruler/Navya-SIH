@@ -1,0 +1,266 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ── IDENTITY ─────────────────────────────────────────
+model User {
+  id            String    @id @default(cuid())
+  username      String    @unique                     // ← from NT
+  email         String?   @unique                     // ← both (optional for phone-only farmers)
+  phone         String?   @unique                     // ← from NT
+  passwordHash  String
+  name          String
+  role          UserRole  @default(FARMER)             // ← unified enum
+  aadhaarHash   String?                                // ← from navya-main
+  organization  String?                                // ← from NT
+  location      String?                                // ← from NT
+  biometricId   String?                                // ← from NT (future use)
+
+  batches       Batch[]
+  devices       Device[]
+  sessions      MonitoringSession[]
+  assessments   QualityAssessment[]
+
+  syncStatus    SyncStatus @default(PENDING)           // ← from NT
+  lastCloudSync DateTime?
+  isDeleted     Boolean    @default(false)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+enum UserRole {
+  FARMER
+  AGGREGATOR
+}
+
+enum SyncStatus {
+  PENDING
+  SYNCED
+}
+
+// ── HARDWARE ─────────────────────────────────────────
+model Device {
+  id              String    @id @default(cuid())
+  deviceId        String    @unique                    // e.g. "NAVYA-ESP32-001"
+  name            String                               // e.g. "Chamber Unit 1"
+  location        String?
+  firmwareVersion String?
+  isOnline        Boolean   @default(false)
+  lastSeen        DateTime?
+  batteryLevel    Int?                                  // ← from navya-main
+
+  userId          String
+  user            User      @relation(fields: [userId], references: [id])
+
+  sensorReadings  SensorReading[]
+  batches         Batch[]
+  monitoringSessions MonitoringSession[]
+
+  syncStatus      SyncStatus @default(PENDING)
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+}
+
+// ── BATCH ────────────────────────────────────────────
+model Batch {
+  id            String      @id @default(cuid())
+  batchId       String      @unique                    // "NAVYA-TOM-A1B2C3" (format: NAVYA-{CROP3}-{HEX6})
+  cropType      String                                 // Canonical: "cropType" (from navya-main)
+  variety       String?
+  quantityKg    Float                                  // Canonical: "quantityKg" (from navya-main, Float not Number)
+  harvestDate   DateTime                               // ← from NT (navya-main had "startedAt" — this is clearer)
+  origin        String?                                // ← from NT (farm location)
+  status        BatchStatus @default(CREATED)          // ← NT's richer 6-state lifecycle
+
+  userId        String
+  user          User        @relation(fields: [userId], references: [id])
+  deviceId      String
+  device        Device      @relation(fields: [deviceId], references: [id])
+
+  sensorReadings    SensorReading[]
+  imageAssessments  ImageAssessment[]
+  aiPredictions     AIPrediction[]
+  qualityAssessments QualityAssessment[]
+  monitoringSessions MonitoringSession[]
+
+  syncStatus    SyncStatus  @default(PENDING)
+  isDeleted     Boolean     @default(false)
+  lastCloudSync DateTime?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+enum BatchStatus {
+  CREATED
+  MONITORING
+  MONITORED
+  IN_TRANSIT
+  DISTRIBUTED
+  COMPLETED
+  DISCARDED
+}
+
+// ── SENSOR DATA ──────────────────────────────────────
+model SensorReading {
+  id            String    @id @default(cuid())
+  batchId       String
+  batch         Batch     @relation(fields: [batchId], references: [id])
+  deviceId      String
+  device        Device    @relation(fields: [deviceId], references: [id])
+  timestamp     DateTime  @default(now())
+
+  temperature   Float                                  // Celsius (consistent across all 3)
+  humidity      Float                                  // %RH (consistent across all 3)
+
+  // Gas — unified representation
+  eco2          Float?                                 // ← from ESP32/NAVYA_model (ppm)
+  tvoc          Float?                                 // ← from ESP32/NAVYA_model (ppb)
+  vocRaw        Float?                                 // ← from navya-main (raw ADC)
+  vocBaseline   Float?                                 // ← from navya-main (first reading)
+  vocChange     Float?                                 // ← from navya-main (% delta)
+
+  weightKg      Float?                                 // ← from navya-main
+
+  isOfflineSync Boolean   @default(false)              // ← from navya-main
+  syncStatus    SyncStatus @default(PENDING)
+  createdAt     DateTime  @default(now())
+}
+
+// ── VISUAL ASSESSMENT ────────────────────────────────
+model ImageAssessment {
+  id                String         @id @default(cuid())
+  batchId           String
+  batch             Batch          @relation(fields: [batchId], references: [id])
+  timestamp         DateTime       @default(now())
+  imagePath         String?
+
+  ripenessStage     RipenessStage                      // ← from navya-main
+  defectScore       Float                              // 0–1 (navya-main)
+  visualQualityScore Float                             // 0–100 (navya-main)
+  colorScore        Float                              // 0–1 (navya-main)
+  shrivelingScore   Float                              // 0–1 (navya-main)
+  bruisingScore     Float                              // 0–1 (navya-main)
+
+  // NAVYA_model visual features (useful for the fusion model)
+  greenRatio        Float?                             // ← from NAVYA_model
+  redRatio          Float?                             // ← from NAVYA_model
+  darkSpotRatio     Float?                             // ← from NAVYA_model
+  moldRatio         Float?                             // ← from NAVYA_model
+  textureRoughness  Float?                             // ← from NAVYA_model
+
+  notes             String?
+  syncStatus        SyncStatus @default(PENDING)
+}
+
+enum RipenessStage {
+  FRESH
+  RIPENING
+  RIPE
+  OVERRIPE
+  DETERIORATING
+}
+
+// ── AI PREDICTION ────────────────────────────────────
+model AIPrediction {
+  id                  String             @id @default(cuid())
+  batchId             String
+  batch               Batch              @relation(fields: [batchId], references: [id])
+  timestamp           DateTime           @default(now())
+
+  // Classification
+  deteriorationStage  DeteriorationStage               // ← from navya-main (5-stage)
+  qualityGrade        String?                           // ← from NAVYA_model ("Fresh_Ripe_Peak", etc.)
+  riskLevel           RiskLevel                         // ← from navya-main
+  conditionScore      Float                             // 0–100, canonical name for freshnessScore
+
+  // Confidence — ALWAYS 0–1 (normalized)
+  confidence          Float                             // 0.0–1.0 (standardized)
+
+  // Shelf life — ALWAYS Float days
+  shelfLifeDays       Float?                            // ← from NAVYA_model (standardized to Float)
+
+  // Explainability
+  dominantSignals     String                            // JSON array of strings
+  visualContribution  Float                             // 0–1
+  sensorContribution  Float                             // 0–1
+  trendContribution   Float                             // 0–1
+
+  // Gating weights (from NAVYA_model's gated fusion)
+  visionGateWeight    Float?                            // 0–1 (z from GatedFusionUnit)
+
+  explanation         String
+  recommendation      String
+  recommendationCode  RecommendationCode
+
+  syncStatus          SyncStatus @default(PENDING)
+}
+
+enum DeteriorationStage {
+  STAGE_1_FRESH
+  STAGE_2_EARLY
+  STAGE_3_MODERATE
+  STAGE_4_HIGH
+  STAGE_5_SEVERE
+}
+
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+  VERY_HIGH
+}
+
+enum RecommendationCode {
+  MONITOR
+  PRIORITIZE_SALE
+  MOVE_STORAGE
+  PROCESS_FIRST
+  INSPECT_IMMEDIATE
+}
+
+// ── HUMAN QUALITY ASSESSMENT ─────────────────────────
+// (From NT's aggregator-submitted assessments — preserved as a separate concept from AI predictions)
+model QualityAssessment {
+  id                String     @id @default(cuid())
+  batchId           String
+  batch             Batch      @relation(fields: [batchId], references: [id])
+  assessorId        String
+  assessor          User       @relation(fields: [assessorId], references: [id])
+
+  conditionScore    Float                              // 0–100
+  spoilageRisk      String                             // "28%" or enum string
+  shelfLife         String                             // "4 Days"
+  visualAssessment  String?
+  environmentalData String?
+  aiAssessment      String?                            // AI summary at time of assessment
+  recommendation    String?
+  imageUrl          String?
+
+  syncStatus        SyncStatus @default(PENDING)
+  createdAt         DateTime   @default(now())
+}
+
+// ── MONITORING SESSION ───────────────────────────────
+// (From NT — a time-bounded monitoring window)
+model MonitoringSession {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id])
+  deviceId  String
+  device    Device    @relation(fields: [deviceId], references: [id])
+  batchId   String
+  batch     Batch     @relation(fields: [batchId], references: [id])
+
+  startedAt DateTime  @default(now())
+  endedAt   DateTime?
+
+  syncStatus SyncStatus @default(PENDING)
+}
